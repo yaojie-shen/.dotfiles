@@ -2,7 +2,7 @@
   "model": "best",
   "statusLine": {
     "type": "command",
-    "command": "node ~/.claude/statusline.js",
+    "command": "python3 ~/.claude/statusline.py",
     "refreshInterval": 60
   },
   "includeCoAuthoredBy": false,

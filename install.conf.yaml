@@ -103,9 +103,9 @@
     ~/.claude/settings.json:
       path: claude/settings.json
       if: '[ ! -e "$HOME/.claude/settings.json" ] || [ -L "$HOME/.claude/settings.json" ]'
-    ~/.claude/statusline.js:
-      path: claude/statusline.js
-      if: '[ ! -e "$HOME/.claude/statusline.js" ] || [ -L "$HOME/.claude/statusline.js" ]'
+    ~/.claude/statusline.py:
+      path: claude/statusline.py
+      if: '[ ! -e "$HOME/.claude/statusline.py" ] || [ -L "$HOME/.claude/statusline.py" ]'
     ~/.condarc:
     ~/.tmux.conf:
     ~/.tmux/catppuccin.conf: tmux/catppuccin.conf
