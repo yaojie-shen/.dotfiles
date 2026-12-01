@@ -1,0 +1,10 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python3 ~/.gemini/antigravity-cli/statusline.py"
+  },
+  "title": {
+    "type": "command",
+    "command": "python3 ~/.gemini/antigravity-cli/statusline.py title"
+  }
+}

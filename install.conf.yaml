@@ -106,6 +106,9 @@
     ~/.claude/statusline.py:
       path: claude/statusline.py
       if: '[ ! -e "$HOME/.claude/statusline.py" ] || [ -L "$HOME/.claude/statusline.py" ]'
+    ~/.gemini/antigravity-cli/statusline.py:
+      path: antigravity/statusline.py
+      if: '[ ! -e "$HOME/.gemini/antigravity-cli/statusline.py" ] || [ -L "$HOME/.gemini/antigravity-cli/statusline.py" ]'
     ~/.condarc:
     ~/.tmux.conf:
     ~/.tmux/catppuccin.conf: tmux/catppuccin.conf
@@ -144,3 +147,34 @@
     ~/.local/share/fish/fish_history: # Keep fish history in persistent folder, like ~/.zsh_history
       path: persistent/.fish_history
       if: 'touch persistent/.fish_history; [ ! -e "$HOME/.local/share/fish/fish_history" ] || [ -L "$HOME/.local/share/fish/fish_history" ]'
+
+# agy writes machine-local state (trustedWorkspaces, /config choices) into its
+# settings.json, so it is not linked like claude/settings.json: only the keys in
+# antigravity/settings.json are merged in, leaving everything else alone.
+# Python 3 is already required by Dotbot itself.
+- shell:
+    - command: |
+        python3 - antigravity/settings.json "$HOME/.gemini/antigravity-cli/settings.json" <<'PY'
+        import json, os, sys
+        src, dst = sys.argv[1], sys.argv[2]
+        with open(src) as f:
+            managed = json.load(f)
+        try:
+            with open(dst) as f:
+                settings = json.load(f)
+        except FileNotFoundError:
+            settings = {}
+        if all(settings.get(k) == v for k, v in managed.items()):
+            print(f"{dst} already has the dotfiles statusLine/title")
+            sys.exit(0)
+        settings.update(managed)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        tmp = dst + ".tmp"
+        with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+            json.dump(settings, f, indent=2)
+            f.write("\n")
+        os.replace(tmp, dst)
+        print(f"Merged {', '.join(managed)} into {dst}")
+        PY
+      description: ">>> Antigravity CLI statusLine/title"
+      quiet: true
